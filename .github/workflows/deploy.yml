@@ -6,6 +6,9 @@ on:
     branches:
       - main
   pull_request:
+  # Started by dependabot-automerge.yml after it merges an update (a merge made
+  # with GITHUB_TOKEN doesn't trigger push workflows).
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -14,12 +17,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            test/package-lock.json
 
       - name: Install dependencies
         run: npm ci --omit=dev
@@ -29,6 +35,19 @@ jobs:
 
       - name: List dist
         run: ls _dist/
+
+      # Loads the built site in Chromium and checks the table renders. A build
+      # can succeed and still ship a blank page, and this is the check that
+      # Dependabot auto-merge relies on. See docs/agents/index.md.
+      - name: Install smoke test
+        working-directory: test
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Smoke test
+        working-directory: test
+        run: npm run smoke
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
@@ -41,6 +60,10 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: production
+    # A dispatched deploy and a push deploy never overlap.
+    concurrency:
+      group: deploy-${{ github.repository }}
+      cancel-in-progress: false
     steps:
       - name: Download build artifact
         uses: actions/download-artifact@v8

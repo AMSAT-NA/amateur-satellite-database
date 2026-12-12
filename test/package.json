@@ -1,0 +1,15 @@
+{
+  "name": "amateur-satellite-database-smoke-test",
+  "private": true,
+  "description": "Browser smoke test for the built site (_dist). See docs/agents/index.md.",
+  "type": "module",
+  "scripts": {
+    "smoke": "node smoke.mjs ../_dist"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

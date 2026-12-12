@@ -14,7 +14,7 @@
     "@datagraphics/baker": "^0.47.0",
     "d3": "^7.9.2",
     "intersection-observer": "^0.12.2",
-    "svelte": "^3.52.0"
+    "svelte": "^5.55.7"
   },
   "devDependencies": {
     "@datagraphics/prettier-config": "^2.0.0",

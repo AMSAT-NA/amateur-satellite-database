@@ -1,0 +1,47 @@
+# Dependabot: npm packages (site and smoke test) and GitHub Actions.
+# This repo has no container images. Patch and minor updates are merged and
+# deployed automatically by .github/workflows/dependabot-automerge.yml after
+# the cooldown below and once deploy.yml's build and smoke test pass; majors
+# wait for review.
+# Policy: docs/agents/REPO-SECURITY.md and docs/agents/IMAGE-UPDATES.md in
+# AMSAT-NA/amsat-it-infra.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - "/"
+    schedule:
+      interval: weekly
+    cooldown:
+      # Wait before taking a release, so a malicious or broken version is
+      # usually pulled first. Security updates are not delayed.
+      # AMSAT standard: 3 days in every ecosystem. default-days only:
+      # Dependabot rejects semver-*-days for docker, docker-compose and
+      # github-actions.
+      default-days: 3
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      github-actions-minor-patch:
+        update-types: [minor, patch]
+    open-pull-requests-limit: 5
+  # npm: the site (/) and the browser smoke test (/test, Playwright).
+  - package-ecosystem: npm
+    directories:
+      - "/"
+      - "/test"
+    schedule:
+      interval: weekly
+    cooldown:
+      # Wait before taking a release, so a malicious or broken version is
+      # usually pulled first. Security updates are not delayed.
+      # AMSAT standard: 3 days in every ecosystem. default-days only:
+      # Dependabot rejects semver-*-days for docker, docker-compose and
+      # github-actions.
+      default-days: 3
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+    open-pull-requests-limit: 5

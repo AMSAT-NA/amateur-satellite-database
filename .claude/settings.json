@@ -2,14 +2,12 @@
   "permissions": {
     "allow": [
       "Bash(node -e ' *)",
-      "Bash(BAKER_PATH_PREFIX=/ npm run build)",
-      "Bash(npx patch-package *)",
+      "Bash(npm run build)",
       "Bash(gh auth *)",
       "Bash(npm install *)",
       "Bash(git commit -m ' *)",
       "Bash(gh repo *)",
       "Bash(grep -v \"^\\\\.$\")",
-      "Bash(./bin/bake.js build *)",
       "Bash(rm -rf _dist)"
     ]
   }

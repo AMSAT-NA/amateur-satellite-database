@@ -19,17 +19,6 @@ component API. Svelte 5 replaced it with `mount(Table, { target, props })`. The 
 **Fix:** the site is on Svelte 5 now and `app.js` uses `mount()`. CI runs the browser smoke test
 (`test/smoke.mjs`) on every PR, and auto-merge waits for it, so a change like this can't ship a blank page.
 
-### Svelte 5 needs the browser build of `svelte`
-
-**Seen:** after switching to `mount()`, the page threw `lifecycle_function_unavailable:
-mount(...) is not available on the server`.
-
-**Cause:** baker's Rollup config called `nodeResolve()` without the `browser` export condition, so
-`import { mount } from 'svelte'` bundled Svelte's server entry point.
-
-**Fix:** the baker patch (below) passes `browser: true` and `exportConditions: ['svelte']` to `nodeResolve`.
-If the patch stops applying, put that back before anything else, or the table won't render.
-
 ### `Table.svelte` uses Svelte 3 syntax
 
 `Table.svelte` still uses `export let`, `$:` and `on:click`. Svelte 5 runs it in legacy (non-runes) mode,
@@ -37,28 +26,24 @@ which works and is supported in 5.x. Moving it to runes (`$props`, `$derived`, `
 if you do it, check search, the Active/All filter, column sorting and Show all/less in a browser, since the
 smoke test only checks that rows render.
 
-### Built pages use absolute URLs on satdb.amsat.org
+### The site moved from baker to Vite (December 2026)
 
-`baker.config.js` sets `domain: 'https://satdb.amsat.org'`, so `_dist/index.html` loads its scripts and styles
-from `https://satdb.amsat.org/...`. Opening `_dist/` from a local web server loads the **live** assets, not
-the ones you just built. The smoke test intercepts requests to that domain and answers them from `_dist/`;
-do the same for any other local check, or use `npm start` (development server) instead.
+`@datagraphics/baker` 0.47.7 (February 2025) was its last release. It pinned Svelte 3, Rollup 2, Puppeteer 13
+and the old imagemin tools, which accounted for nearly all of the repo's ~50 Dependabot alerts, and it needed a
+`patch-package` patch to build at all. With one page and one component there was little to keep, so the build
+moved to Vite. What changed for anyone used to baker:
 
-### `@datagraphics/baker` is patched
+- No Nunjucks or `_data/*.aml`: the headline, byline, intro text and meta tags are written straight into
+  `index.html`. The footer year is filled at build time by a tiny plugin in `vite.config.js` (`%BUILD_YEAR%`).
+- Images live in `public/assets/images/` and keep their names (no hash), so the social image URL in the
+  meta tags stays stable. Scripts and styles are hashed under `_dist/assets/`.
+- Asset URLs in `_dist/index.html` are root-relative (`/assets/...`), not absolute on satdb.amsat.org. Any
+  static server pointed at `_dist/` (e.g. `npm run preview`) serves the files just built.
+- No legacy `nomodule` bundle: Vite targets current browsers.
+- The old `docs/index.html`, `docs/scripts/` and friends were a stale 2022 build of the original
+  palewire site that baker re-published at `/docs/`. They are gone; `docs/agents/` stays.
 
-`patches/@datagraphics+baker+0.47.7.patch` (applied by `patch-package` in `postinstall`) makes two changes:
+### Dependabot alerts on build tooling still count
 
-- `lib/engines/nunjucks.js`: fixes `path.join` collapsing `https://` when `domain` is set
-  ([datadesk/baker#1624](https://github.com/datadesk/baker/issues/1624)).
-- `lib/engines/rollup.js`: resolves packages with the `browser` and `svelte` conditions, which Svelte 5 needs.
-
-A baker update that changes either file makes `patch-package` fail; check whether upstream fixed it before
-regenerating the patch. To regenerate, run `npm ci` (which applies the current patch), edit the files under
-`node_modules/@datagraphics/baker`, then `npx patch-package @datagraphics/baker`. Starting from an unpatched
-`node_modules` drops the change you didn't make again.
-
-### Most Dependabot alerts are build tooling
-
-The repo has many open alerts, nearly all transitive dependencies of baker (Rollup, image tools, archive
-extractors). They run only at build time in CI, not in the shipped page. They still count: fix them
-through baker updates or by replacing baker, not by dismissing them in bulk.
+Build-only packages (Vite, Sass, the Svelte compiler) never ship in the page, but their alerts still count:
+fix them through updates, not by dismissing them in bulk. After the move to Vite, `npm audit` was clean.

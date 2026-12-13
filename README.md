@@ -7,7 +7,7 @@ A searchable, sortable table listing all the ham satellites in space
 
 ## Contributing
 
-Clone the repository and move into the directory. Install the static-site framework.
+Clone the repository and move into the directory. Install the dependencies.
 
 ```bash
 npm install
@@ -19,7 +19,7 @@ Kickstart the local development server.
 npm start
 ```
 
-Visit localhost:3000 in your web browser. Changes you make the source code should appear immediately. Commit and push them to the repository's main branch and they will be automatically built and deployed by GitHub Actions.
+Visit localhost:3000 in your web browser. Changes you make to the source code appear immediately. To build the site as it is deployed, run `npm run build`, which writes `_dist/`. Changes merged to the main branch are built and deployed automatically by GitHub Actions.
 
 ## Deployment
 
@@ -31,6 +31,4 @@ Every pull request builds the site and runs a browser smoke test (`test/`) that 
 
 ## About the site
 
-This site is generated using [`@datagraphics/baker`](https://github.com/datadesk/baker), a build tool by and for the Los Angeles Times. The Times uses it to build the static pages published at latimes.com/projects. You can use it however you'd like.
-
-An example of how The Times puts the package to use is available at datadesk/baker-example-page-template.
+The page is `index.html`, with one [Svelte](https://svelte.dev/) component (`scripts/components/Table.svelte`) that draws the table. [Vite](https://vite.dev/) builds it. The site used to be built with the Los Angeles Times' [`@datagraphics/baker`](https://github.com/datadesk/baker); it moved to Vite in December 2026 because baker is no longer updated and pulled in many outdated build tools.

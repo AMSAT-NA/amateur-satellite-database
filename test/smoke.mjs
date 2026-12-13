@@ -3,9 +3,10 @@
 // blank page (e.g. a Svelte major that changes the component API), so CI runs
 // this on every PR, including Dependabot's.
 //
-// The built pages use absolute URLs on the production domain, so requests to
-// that domain are answered from _dist instead of the network. The satellite
-// data itself is still fetched from GitHub, as on the live site.
+// The page is loaded as https://satdb.amsat.org/ and every request to that
+// domain is answered from _dist instead of the network, so the check runs on
+// the files just built. The satellite data itself is still fetched from
+// GitHub, as on the live site.
 //
 // Usage: node smoke.mjs <path-to-_dist>
 import { chromium } from 'playwright';

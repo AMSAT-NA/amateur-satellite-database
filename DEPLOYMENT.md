@@ -16,7 +16,7 @@ Pull requests run the `build` job only (so build failures show up in PR checks),
 
 ### Why Direct Upload, not Cloudflare's Git integration
 
-Cloudflare Pages normally offers to connect directly to a GitHub repo and run its own build ("Connect to Git" in the dashboard). **This project intentionally does not use that.** The build already happens in GitHub Actions, pinned to a specific Node version (24) and using this repo's exact `package-lock.json` — including the `patch-package` fix for a [known @datagraphics/baker bug](https://github.com/datadesk/baker/issues/1624). Letting Cloudflare _also_ run a build would be redundant at best, and at worst could drift out of sync with the GitHub Actions build (different Node version, skipped patches, different env vars) and silently ship something different from what CI verified.
+Cloudflare Pages normally offers to connect directly to a GitHub repo and run its own build ("Connect to Git" in the dashboard). **This project intentionally does not use that.** The build already happens in GitHub Actions, pinned to a specific Node version (24) and using this repo's exact `package-lock.json`, and it is checked by the browser smoke test before anything deploys. Letting Cloudflare _also_ run a build would be redundant at best, and at worst could drift out of sync with the GitHub Actions build (different Node version, different env vars) and silently ship something different from what CI verified.
 
 If you open the Cloudflare dashboard for this project and see an option to connect a Git repository, **leave it disconnected** — that's expected, not a misconfiguration.
 

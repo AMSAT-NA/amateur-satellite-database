@@ -14,14 +14,17 @@ standards in [AMSAT-NA/amsat-it-infra `docs/agents/`](https://github.com/AMSAT-N
 # What this repo is
 
 A static site, [satdb.amsat.org](https://satdb.amsat.org): one searchable, sortable table of amateur
-satellites and their frequencies. It is built with [`@datagraphics/baker`](https://github.com/datadesk/baker)
-(Nunjucks pages, a Rollup + Svelte 5 bundle). The table is one Svelte component,
-`scripts/components/Table.svelte`, mounted with `mount()` by `scripts/app.js`. The data is **not** in this repo:
+satellites and their frequencies. It is built with [Vite](https://vite.dev/) and Svelte 5:
+`index.html` is the page (plain HTML, all text and meta tags in it), `styles/app.scss` its styles, and
+`scripts/app.js` mounts one Svelte component, `scripts/components/Table.svelte`, with `mount()`. Files in
+`public/` are copied to the site unchanged (stable URLs, e.g. the social image). The data is **not** in this repo:
 the page fetches `amsat-all-frequencies.json` from GitHub in the browser at load time.
 
 # In short
 
-- **Build:** `npm ci && BAKER_PATH_PREFIX=/ npm run build` → `_dist/`. Node 24 (see `package.json` engines and the workflow).
+- **Build:** `npm ci && npm run build` → `_dist/`. `npm start` runs the dev server on port 3000. Node 24 (see `package.json`
+  engines and the workflow). Config: `vite.config.js`. All packages are devDependencies; nothing from npm ships except
+  what Vite bundles (Svelte's runtime).
 - **Checks (`deploy.yml`, every PR):** build, then a **browser smoke test** (`test/`, Playwright) that loads `_dist/`
   in Chromium and fails unless the table renders. Run it locally with
   `cd test && npm ci && npx playwright install chromium && npm run smoke` after a build.
@@ -36,4 +39,4 @@ the page fetches `amsat-all-frequencies.json` from GitHub in the browser at load
 
 # Concepts
 
-- [GOTCHAS.md](GOTCHAS.md) - Problems already hit in this repo (baker patch, absolute URLs in the build, Svelte 5 upgrade) and their fixes
+- [GOTCHAS.md](GOTCHAS.md) - Problems already hit in this repo (blank page on a green build, Svelte 5, the move off baker) and their fixes

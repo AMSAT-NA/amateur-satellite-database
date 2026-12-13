@@ -1,3 +1,2 @@
 /// <reference types="svelte" />
-
-declare module 'intersection-observer';
+/// <reference types="vite/client" />

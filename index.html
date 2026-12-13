@@ -1,52 +1,168 @@
-{% extends 'base.html' %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Amateur satellite database - AMSAT</title>
+    <meta
+      name="description"
+      content="The frequencies of ham radio satellites orbiting Earth"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href="https://satdb.amsat.org/" />
 
-{% block styles %}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Source+Sans+Pro:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{% static 'styles/app.scss' %}">
-{% endblock styles %}
+    <meta property="og:title" content="The AMSAT amateur satellite database" />
+    <meta
+      property="og:description"
+      content="The frequencies of ham radio satellites orbiting Earth"
+    />
+    <meta property="og:url" content="https://satdb.amsat.org/" />
+    <meta
+      property="og:image"
+      content="https://satdb.amsat.org/assets/images/social.png"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Amateur satellite database" />
+    <meta property="og:locale" content="en_US" />
 
-{% block scripts %}
-{% script 'app' %}
-{% endblock scripts %}
+    <meta
+      property="twitter:title"
+      content="The AMSAT amateur satellite database"
+    />
+    <meta
+      property="twitter:description"
+      content="The frequencies of ham radio satellites orbiting Earth"
+    />
+    <meta property="twitter:url" content="https://satdb.amsat.org/" />
+    <meta
+      property="twitter:image"
+      content="https://satdb.amsat.org/assets/images/social.png"
+    />
+    <meta property="twitter:card" content="summary_large_image" />
 
-{% block content %}
-<nav class="navigation">
-  <div class="masthead">
-  <a href="https://amsat.org">
-    <span><img class="logo" src="{% static 'assets/images/amsat.png' %}" width=30 height=30></span>
-    <span>AMSAT</span>
-  </a>
-  </div>
-</nav>
-<article class="container">
-  <header>
-    <h1 class="headline">{{ meta.headline }}</h1>
-    <div class="attribution">
-        {% set comma = joiner() %}
-        <p class="byline">
-          By {%- for author in meta.byline -%}
-          {% if not loop.last %}{{ comma() }}{% elif not loop.first %} and{% endif %} <span class="author" itemscope itemtype="http://schema.org/Person"><a itemprop="url" href="{{ author.url }}">{{ author.name }}</a></span>
-          {%- endfor -%}
+    <script type="application/ld+json">
+      {
+        "@context": "http://schema.org",
+        "@type": "NewsArticle",
+        "headline": "Amateur satellite database - AMSAT",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://satdb.amsat.org/assets/images/social.png",
+          "url": "https://satdb.amsat.org/assets/images/social.png",
+          "representativeOfPage": true
+        },
+        "dateCreated": "2022-10-19 08:00:00",
+        "datePublished": "2022-10-19 08:00:00",
+        "mainEntityOfPage": "https://satdb.amsat.org/",
+        "description": "The frequencies of ham radio satellites orbiting Earth",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Amateur satellite database",
+          "url": "https://satdb.amsat.org"
+        },
+        "author": [
+          {
+            "name": "Mineo Wakita (JE9PEL)",
+            "url": "http://www.ne.jp/asahi/hamradio/je9pel/",
+            "@type": "Person"
+          },
+          {
+            "name": "Ben Welsh (KFØIA)",
+            "url": "https://palewi.re/",
+            "@type": "Person"
+          }
+        ]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Source+Sans+Pro:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/app.scss" />
+    <script type="module" src="/scripts/app.js"></script>
+  </head>
+  <body>
+    <nav class="navigation">
+      <div class="masthead">
+        <a href="https://amsat.org">
+          <span
+            ><img
+              class="logo"
+              src="/assets/images/amsat.png"
+              width="30"
+              height="30"
+              alt=""
+          /></span>
+          <span>AMSAT</span>
+        </a>
+      </div>
+    </nav>
+    <article class="container">
+      <header>
+        <h1 class="headline">Amateur satellite database</h1>
+        <div class="attribution">
+          <p class="byline">
+            By
+            <span
+              class="author"
+              itemscope
+              itemtype="http://schema.org/Person"
+              ><a itemprop="url" href="http://www.ne.jp/asahi/hamradio/je9pel/"
+                >Mineo Wakita (JE9PEL)</a
+              ></span
+            >
+            and
+            <span
+              class="author"
+              itemscope
+              itemtype="http://schema.org/Person"
+              ><a itemprop="url" href="https://palewi.re/"
+                >Ben Welsh (KFØIA)</a
+              ></span
+            >
+          </p>
+        </div>
+      </header>
+      <section>
+        <p class="prose">
+          Here are the radio frequencies for amateur satellites orbiting Earth.
+          Search and sort them by name, number and mode. Links lead to entries
+          in the <a href="https://db.satnogs.org/">SatNOGS database</a>.
+          Machine-readable data files are
+          <a
+            href="https://github.com/palewire/amateur-satellite-database/tree/main/data"
+            >available for download</a
+          >.
         </p>
-    </div>
-  </header>
-  <section>
-    {% for p in copy.body %}
-        <p class="prose">{{ p.value }}</p>
-    {% endfor %}
-    <div id="table-container"></div>
-  </section>
-  <section class="sources">
-    <p>Sources: <a href="http://www.ne.jp/asahi/hamradio/je9pel/">JE9PEL</a>, <a href="https://github.com/palewire/amateur-satellite-database">KFØIA</a>, <a href="https://db.satnogs.org/">SatNOGS</a></p>
-    <p>Note: Data drawn from the SatNOGS database is freely available under a <a href="https://creativecommons.org/licenses/by-sa/4.0/"> Creative Commons Atribution-Share Alike v4.0</a> license.</p>
-  </section>
-</article>
-<footer class="footer">
-  <section>
-    <p>Ⓒ Copyright {{ NOW|date('y') }}. All Rights Reserved.</p>
-    <p><a href="https://amsat.org/">amsat.org</a> | <a href="http://www.amsat.org/wordpress/wp-admin">login</a></p>
-  </section>
-</footer>
-{% endblock content %}
+        <div id="table-container"></div>
+      </section>
+      <section class="sources">
+        <p>
+          Sources:
+          <a href="http://www.ne.jp/asahi/hamradio/je9pel/">JE9PEL</a>,
+          <a href="https://github.com/palewire/amateur-satellite-database"
+            >KFØIA</a
+          >, <a href="https://db.satnogs.org/">SatNOGS</a>
+        </p>
+        <p>
+          Note: Data drawn from the SatNOGS database is freely available under a
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+            >Creative Commons Atribution-Share Alike v4.0</a
+          >
+          license.
+        </p>
+      </section>
+    </article>
+    <footer class="footer">
+      <section>
+        <p>Ⓒ Copyright %BUILD_YEAR%. All Rights Reserved.</p>
+        <p>
+          <a href="https://amsat.org/">amsat.org</a> |
+          <a href="http://www.amsat.org/wordpress/wp-admin">login</a>
+        </p>
+      </section>
+    </footer>
+  </body>
+</html>

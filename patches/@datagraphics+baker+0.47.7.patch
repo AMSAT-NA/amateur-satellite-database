@@ -24,3 +24,24 @@ index 5e27502..c3d3503 100644
  
      // determine our outputPath, using the custom one if provided
      const output = this.getOutputPath({
+diff --git a/node_modules/@datagraphics/baker/lib/engines/rollup.js b/node_modules/@datagraphics/baker/lib/engines/rollup.js
+index bfaae8e..9cd68e4 100644
+--- a/node_modules/@datagraphics/baker/lib/engines/rollup.js
++++ b/node_modules/@datagraphics/baker/lib/engines/rollup.js
+@@ -109,7 +109,15 @@ export class RollupEngine extends BaseEngine {
+         }),
+         datasetPlugin(),
+         dataPlugin(this.context),
+-        nodeResolve({ extensions }),
++        // Resolve packages for the browser. Without the `browser` condition,
++        // `import { mount } from 'svelte'` resolves to Svelte 5's server build,
++        // whose mount() throws `lifecycle_function_unavailable`. The `svelte`
++        // condition lets component libraries ship uncompiled .svelte files.
++        nodeResolve({
++          extensions,
++          browser: true,
++          exportConditions: ['svelte'],
++        }),
+         commonjs(),
+         json(),
+         svelte({

@@ -3,7 +3,7 @@ type: Index
 title: Agents — Conventions & Guidance
 description: How amateur-satellite-database (satdb.amsat.org) is built, checked, deployed and kept up to date, for AI agents and people alike.
 tags: [agents, index]
-timestamp: 2026-12-12T00:00:00Z
+timestamp: 2026-12-13T00:00:00Z
 ---
 
 # Agents — Conventions & Guidance
@@ -15,8 +15,8 @@ standards in [AMSAT-NA/amsat-it-infra `docs/agents/`](https://github.com/AMSAT-N
 
 A static site, [satdb.amsat.org](https://satdb.amsat.org): one searchable, sortable table of amateur
 satellites and their frequencies. It is built with [`@datagraphics/baker`](https://github.com/datadesk/baker)
-(Nunjucks pages, a Rollup + Svelte bundle). The table is one Svelte component,
-`scripts/components/Table.svelte`, mounted by `scripts/app.js`. The data is **not** in this repo:
+(Nunjucks pages, a Rollup + Svelte 5 bundle). The table is one Svelte component,
+`scripts/components/Table.svelte`, mounted with `mount()` by `scripts/app.js`. The data is **not** in this repo:
 the page fetches `amsat-all-frequencies.json` from GitHub in the browser at load time.
 
 # In short
@@ -36,4 +36,4 @@ the page fetches `amsat-all-frequencies.json` from GitHub in the browser at load
 
 # Concepts
 
-* [GOTCHAS.md](GOTCHAS.md) - Problems already hit in this repo (baker patch, absolute URLs in the build, Svelte 5) and their fixes
+- [GOTCHAS.md](GOTCHAS.md) - Problems already hit in this repo (baker patch, absolute URLs in the build, Svelte 5 upgrade) and their fixes

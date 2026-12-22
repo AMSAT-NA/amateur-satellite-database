@@ -9,7 +9,7 @@ timestamp: 2026-12-13T00:00:00Z
 # Agents — Conventions & Guidance
 
 Read this before opening an issue or PR. Where this folder says nothing, follow the org-wide
-standards in [AMSAT-NA/amsat-it-infra `docs/agents/`](https://github.com/AMSAT-NA/amsat-it-infra/tree/main/docs/agents).
+standards in `docs/agents/` in the AMSAT IT Internal repo (private).
 
 # What this repo is
 
@@ -31,11 +31,12 @@ the page fetches `amsat-all-frequencies.json` from GitHub in the browser at load
 - **Deploy:** pushes to `main` (and `workflow_dispatch`) deploy `_dist/` to Cloudflare Pages. See [DEPLOYMENT.md](../../DEPLOYMENT.md).
 - **Dependencies:** Dependabot (`.github/dependabot.yml`) for npm (`/` and `/test`) and GitHub Actions, 3-day cooldown.
   `dependabot-automerge.yml` squash-merges patch/minor updates once the build and smoke test pass, then dispatches
-  the deploy. Majors wait for review. Org standard: amsat-it-infra `REPO-SECURITY.md` and `IMAGE-UPDATES.md`.
+  the deploy. Majors wait for review. Org standard: `REPO-SECURITY.md` and
+  `IMAGE-UPDATES.md` in the AMSAT IT Internal repo.
 - **Security:** CodeQL (`codeql.yml`, actions + JavaScript/Svelte) on PRs, `main` and weekly. Dependabot alerts and
   security updates on. Secret scanning and push protection are repo settings an admin turns on (see `REPO-SECURITY.md`).
 - **Branches and merges:** work on a branch and open a PR to `main`; don't push to `main` directly.
-- **Public repo:** never commit secrets. Deploy credentials are org-level secrets/variables (see DEPLOYMENT.md).
+- **Public repo:** never commit secrets, and never name or link private repos (say "AMSAT IT Internal repo"). Deploy credentials are org-level secrets/variables (see DEPLOYMENT.md).
 
 # Concepts
 

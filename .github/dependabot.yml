@@ -4,7 +4,7 @@
 # the cooldown below and once deploy.yml's build and smoke test pass; majors
 # wait for review.
 # Policy: docs/agents/REPO-SECURITY.md and docs/agents/IMAGE-UPDATES.md in
-# AMSAT-NA/amsat-it-infra.
+# the AMSAT IT Internal repo.
 version: 2
 updates:
   - package-ecosystem: github-actions
